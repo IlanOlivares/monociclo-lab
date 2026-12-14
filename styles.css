@@ -39,6 +39,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 h1, h2, h3, p, figure, ul, ol { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 300; font-optical-sizing: auto; }
+/* Paper grain: a fixed, very quiet texture behind the light sections */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("assets/grain.png") 0 0 / 150px 150px; opacity: .3; transition: opacity .9s ease; }
+body.is-dark::before { opacity: .1; }
 ::selection { background: var(--candle); color: var(--dusk); }
 h1, h2, h3, .manifesto__text, .foot__close { text-wrap: balance; }
 p { text-wrap: pretty; }
