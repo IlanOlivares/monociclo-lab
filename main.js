@@ -16,7 +16,7 @@
     "nav.inquire": "Contacto",
     "hero.left": "Fotografía",
     "hero.right": "Películas",
-    "hero.tag": "Fotografía y video de bodas. El Paso, Ciudad Juárez y dondequiera que se casen.",
+    "hero.tag": "Fotografía y video de bodas, dondequiera que se casen.",
     "manifesto": "Fotografiamos y filmamos una boda como una sola producción. Un equipo, una mirada, desde el primer botón hasta la última canción.",
     "day.h": "El día, como sucede",
     "day.p": "No montamos una boda. La seguimos, desde una mañana tranquila hasta la última canción, y guardamos lo que tuvo de verdad.",
@@ -25,13 +25,12 @@
     "ch.ceremony": "La ceremonia",
     "ch.ceremony.p": "Fotógrafos y videógrafos trabajan con un mismo plan, así nadie estorba en el pasillo y nada se les pide dos veces.",
     "ch.golden": "La hora dorada",
-    "ch.golden.p": "Veinte minutos, solo ustedes dos, mientras la luz sobre las montañas Franklin hace su trabajo.",
+    "ch.golden.p": "Veinte minutos, solo ustedes dos, mientras la luz hace su trabajo.",
     "ch.night": "La noche",
-    "ch.night.p": "Los brindis, el primer baile, las tías en la pista. Nos quedamos hasta la última canción.",
+    "ch.night.p": "Los brindis, el primer baile, la pista llenándose. Nos quedamos hasta la última canción.",
     "studio.h": "Un estudio, una mirada",
-    "studio.p1": "Monociclo Lab nació en El Paso con una idea: una boda debe fotografiarse y filmarse por personas que la planean juntas. Cada boda que tomamos se dirige como una sola producción, con fotógrafos y videógrafos trabajando con el mismo itinerario.",
+    "studio.p1": "Monociclo Lab parte de una idea: una boda debe fotografiarse y filmarse por personas que la planean juntas. Cada boda que tomamos se dirige como una sola producción, con fotógrafos y videógrafos trabajando con el mismo itinerario.",
     "studio.p2": "El equipo se ajusta a su día, desde una ceremonia íntima hasta un fin de semana completo de eventos. La edición se hace en casa, así que quien eligió el encuadre está cerca de quien lo termina.",
-    "studio.founders": "Fundado en El Paso por Ilan y Aldo, quienes dirigen cada boda.",
     "exp.h": "Lo que hacemos",
     "exp.photo.h": "Fotografía",
     "exp.photo.p": "Cobertura de todo el día, desde el arreglo hasta el último baile, entregada en una galería privada en línea con cada archivo listo para imprimir.",
@@ -48,8 +47,10 @@
     "films.2": "Película corta",
     "films.3": "Ceremonia y brindis, completos",
     "viewer.close": "Cerrar",
-    "region.h": "De los dos lados de la frontera",
-    "region.p": "Estamos en El Paso y trabajamos igual de seguido en Ciudad Juárez, así que una boda que cruza el puente no es ningún problema. Fuera de la región, viajamos. El costo de viaje se cotiza junto con su colección.",
+    "reach.h": "Dondequiera que se casen",
+    "reach.marquee": "Haciendas, desiertos, costas, ciudades, viñedos, montañas,",
+    "reach.p": "Fotografiamos y filmamos bodas donde sucedan: en Estados Unidos, en México y en el extranjero. El viaje se planea y se cotiza junto con su colección.",
+    "foot.world": "Todo el mundo",
     "proc.h": "Cómo reservar",
     "proc.1.h": "Escríbannos",
     "proc.1.p": "Cuéntennos su fecha y sus planes. Respondemos en un máximo de dos días hábiles.",
@@ -67,7 +68,7 @@
     "f.email": "Correo electrónico",
     "f.phone": "Teléfono (opcional)",
     "f.date": "Fecha de la boda",
-    "f.venue": "Lugar o ciudad",
+    "f.venue": "Lugar y ubicación",
     "f.service": "Qué les interesa",
     "f.guests": "Número aproximado de invitados",
     "f.budget": "Presupuesto para foto y video",
@@ -105,8 +106,8 @@
   const meta = {
     en: { title: document.title, desc: metaDesc.content },
     es: {
-      title: "Monociclo Lab | Fotografía y video de bodas en El Paso y Ciudad Juárez",
-      desc: "Monociclo Lab es un estudio de fotografía y video de bodas en El Paso, Texas, y Ciudad Juárez, Chihuahua. Disponibles para viajar."
+      title: "Monociclo Lab | Fotografía y video de bodas",
+      desc: "Monociclo Lab es un estudio de fotografía y video de bodas. Un equipo, una mirada, dondequiera que se casen."
     }
   };
   const store = {
@@ -200,8 +201,7 @@
   const hero = $(".hero");
   const themed = $$("[data-theme]");
   const strip = $(".strip"), track = $(".strip__track");
-  const marquee = $(".marquee__track");
-  const river = $(".region");
+  const marquees = $$(".marquee__track");
   const floats = $$("[data-float]");
   const drifts = $$("[data-drift]");
   const shots = $$(".shot img[data-img]").filter(i => !i.closest(".strip"));
@@ -273,13 +273,10 @@
       track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`;
       for (const img of stripImgs) img.style.transform = `translate3d(${((p - .5) * 8).toFixed(2)}%, 0, 0)`;
     }
-    if (marquee) {
-      const unit = marquee.scrollWidth / 4;
-      marquee.style.transform = `translate3d(${(-((y * 0.35) % unit)).toFixed(1)}px, 0, 0)`;
-    }
-    if (river) {
-      const r = river.getBoundingClientRect();
-      river.style.setProperty("--draw", (1 - clamp((vh * 0.9 - r.top) / (vh * 0.7))).toFixed(3));
+    for (const m of marquees) {
+      const unit = m.scrollWidth / 4;
+      const x = (y * 0.35) % unit;
+      m.style.transform = `translate3d(${(m.dataset.dir === "-1" ? x - unit : -x).toFixed(1)}px, 0, 0)`;
     }
   }
 

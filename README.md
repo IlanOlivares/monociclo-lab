@@ -16,7 +16,7 @@ Wedding photography and film site. Plain HTML, CSS and JavaScript with no build 
 
 1. Dark: the hero film opens full screen and narrows to a frame as you scroll; the statement lights up word by word.
 2. Light: the day in photographs (Morning, Ceremony, a pinned sideways Golden hour strip), then the studio and what it makes.
-3. Dark: Night, Films, the border map, how booking works, and the inquiry form.
+3. Dark: Night, Films, "Wherever you marry", how booking works, and the inquiry form.
 
 ## Before sharing the link
 
