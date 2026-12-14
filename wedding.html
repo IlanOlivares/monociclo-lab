@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monociclo Lab | Wedding</title>
+  <meta name="description" content="A wedding photographed by Monociclo Lab.">
+  <!-- Keeps this preview address out of search results while monociclolab.com still points to the old site. Remove at launch. -->
+  <meta name="robots" content="noindex">
+  <meta property="og:image" content="https://ilanolivares.github.io/monociclo-lab/assets/share.jpg">
+  <meta name="theme-color" content="#EFEEEA">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body class="is-light">
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__mark" href="index.html" aria-label="Monociclo Lab, home">Monociclo Lab</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#weddings" data-t="all">All weddings</a>
+      <a href="index.html#films" data-t="films">Films</a>
+      <a href="index.html#inquire" class="nav__cta" data-t="inquire">Inquire</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="gal-head">
+      <a class="gal-head__back" href="index.html#weddings" data-t="all">All weddings</a>
+      <h1 data-rise id="gal-title"></h1>
+      <p id="gal-count"></p>
+    </div>
+    <div class="gal" id="gal"></div>
+    <div class="gal-next">
+      <span data-t="next">Next wedding</span>
+      <a id="gal-next" href="index.html#weddings"></a>
+    </div>
+  </main>
+
+  <footer class="foot act--dark">
+    <a class="foot__close" href="index.html#inquire" data-t="close">Tell us about your day</a>
+    <div class="foot__cols">
+      <p><span>El Paso</span><br><span>Ciudad Juárez</span><br><span data-t="world">Worldwide</span></p>
+      <p><a href="mailto:info@monociclolab.com">info@monociclolab.com</a><br><a href="https://www.instagram.com/monociclolab/" rel="noopener">Instagram</a></p>
+      <p><a href="index.html#inquire" data-t="inquire">Inquire</a><br><span>© <span id="year">2026</span> Monociclo Lab</span></p>
+    </div>
+    <div class="foot__word" aria-hidden="true">Monociclo Lab</div>
+  </footer>
+
+  <dialog class="viewer viewer--photo" aria-label="Photograph">
+    <button class="viewer__close" type="button" data-t="shut">Close</button>
+    <div class="viewer__stage"></div>
+    <div class="viewer__nav">
+      <button type="button" class="viewer__prev" data-t="prev">Previous</button>
+      <span class="viewer__count"></span>
+      <button type="button" class="viewer__next" data-t="fwd">Next</button>
+    </div>
+  </dialog>
+
+  <script src="assets/lenis.min.js"></script>
+  <script src="weddings.js?v=14"></script>
+  <script src="wedding.js?v=14"></script>
+</body>
+</html>
