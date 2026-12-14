@@ -263,8 +263,8 @@
     setTheme();
     const y = scrollY;
     if (nav) {
-      if (y > 300 && y - lastY > 4) nav.classList.add("is-hidden");
-      else if (y - lastY < -4 || y <= 300) nav.classList.remove("is-hidden");
+      // Clear over the opening film, then a bar that takes each section's colors
+      nav.classList.toggle("is-solid", y > (hero ? (hero.offsetHeight - vh) * 0.3 : 40));
       lastY = y;
     }
     if (still) return;

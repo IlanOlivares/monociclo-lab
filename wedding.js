@@ -91,8 +91,7 @@
   let lastY = scrollY, ticking = false;
   const frame = () => {
     const y = scrollY;
-    if (y > 300 && y - lastY > 4) nav.classList.add("is-hidden");
-    else if (y - lastY < -4 || y <= 300) nav.classList.remove("is-hidden");
+    nav.classList.toggle("is-solid", y > 40);
     lastY = y;
     const dark = foot.getBoundingClientRect().top <= 56;
     document.body.classList.toggle("is-dark", dark);
