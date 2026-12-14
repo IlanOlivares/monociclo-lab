@@ -19,10 +19,10 @@ Wedding photography and film site. Plain HTML, CSS and JavaScript with no build 
 
 ## Before sharing the link
 
-1. **Move the photographs.** Every photo is Monociclo Lab's own work, but it loads from the old Wix site. Before closing that site, copy the originals into `assets/photos/` and update each `src` in `media.js`.
+1. **Photographs.** All photos are the studio's own and live in `assets/photos/`, listed in `media.js`. Nothing loads from the old Wix site.
 2. **Remove the `noindex` line** in the `<head>` of `index.html` once your own work is in, so search engines can list the site.
 3. **Inquiry form.** Create a form at formspree.io and paste its URL into `data-endpoint` on the `<form>`. Until then the form opens the visitor's email app.
-4. **Email.** Inquiries currently go to a temporary address (form `data-email` and the footer link). Replace it with the studio address when the domain is ready.
+4. **Email.** Inquiries go to the studio address set in the form's `data-email` and the footer link.
 5. **Films.** The three cards play teasers from the Monociclo Lab YouTube channel. Change `data-embed` and the couple's names on each card to feature different films.
 6. **Studio copy.** Confirm the studio paragraphs are accurate.
 7. **Budget ranges and Instagram link.** Adjust in `index.html`.

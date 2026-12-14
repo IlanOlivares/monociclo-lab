@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body class="is-dark">
   <div class="curtain" aria-hidden="true"><span>Monociclo Lab</span></div>
@@ -47,6 +47,8 @@
       <div class="hero__stick">
         <div class="hero__frame">
           <img class="hero__video" data-img="hero" alt="">
+          <!-- Background film: a muted teaser from the YouTube channel, desktop only. Remove this line to keep the photograph. -->
+          <div class="hero__film" data-yt="3m2mFkrv4uc" data-start="8" aria-hidden="true"></div>
         </div>
         <p class="hero__side hero__side--l" aria-hidden="true" data-i18n="hero.left">Photographs</p>
         <p class="hero__side hero__side--r" aria-hidden="true" data-i18n="hero.right">Films</p>
@@ -101,6 +103,20 @@
         </div></div>
         <div class="strip__bar" aria-hidden="true"><i></i></div>
       </div>
+    </section>
+
+    <section class="weddings" data-theme="light" aria-labelledby="wed-h">
+      <h3 class="weddings__h" id="wed-h" data-i18n="wed.h">Selected weddings</h3>
+      <ul class="weddings__list">
+        <li data-peek="w-danielle-david"><span class="weddings__name">Danielle &amp; David</span><img class="weddings__thumb" data-thumb="w-danielle-david" alt=""></li>
+        <li data-peek="w-pao-elric"><span class="weddings__name">Pao &amp; Elric</span><img class="weddings__thumb" data-thumb="w-pao-elric" alt=""></li>
+        <li data-peek="w-valeria-greg"><span class="weddings__name">Valeria &amp; Greg</span><img class="weddings__thumb" data-thumb="w-valeria-greg" alt=""></li>
+        <li data-peek="w-marla-alfredo"><span class="weddings__name">Marla &amp; Alfredo</span><img class="weddings__thumb" data-thumb="w-marla-alfredo" alt=""></li>
+        <li data-peek="w-isela-allen"><span class="weddings__name">Isela &amp; Allen</span><img class="weddings__thumb" data-thumb="w-isela-allen" alt=""></li>
+        <li data-peek="w-daniela-diego"><span class="weddings__name">Daniela &amp; Diego</span><img class="weddings__thumb" data-thumb="w-daniela-diego" alt=""></li>
+        <li data-peek="w-christy-bernie"><span class="weddings__name">Christy &amp; Bernie</span><img class="weddings__thumb" data-thumb="w-christy-bernie" alt=""></li>
+        <li data-peek="w-alan-andrea"><span class="weddings__name">Alan &amp; Andrea</span><img class="weddings__thumb" data-thumb="w-alan-andrea" alt=""></li>
+      </ul>
     </section>
 
     <section class="studio" id="studio" data-theme="light" aria-labelledby="studio-h">
@@ -185,7 +201,7 @@
         <p data-i18n="inq.p">Tell us a little about your wedding. We reply within two business days with availability and collections.</p>
       </div>
 
-      <form class="form" data-endpoint="" data-email="hello@ilanolivares.com" novalidate>
+      <form class="form" data-endpoint="" data-email="info@monociclolab.com" novalidate>
         <div class="field">
           <label for="f-names" data-i18n="f.names">Your names</label>
           <input id="f-names" name="names" autocomplete="name" required>
@@ -250,7 +266,7 @@
     <a class="foot__close" href="#inquire" data-rise data-i18n="foot.close">Tell us about your day</a>
     <div class="foot__cols">
       <p><span>El Paso</span><br><span>Ciudad Juárez</span><br><span data-i18n="foot.world">Worldwide</span></p>
-      <p><a href="mailto:hello@ilanolivares.com" data-i18n="foot.email">Email the studio</a><br><a href="https://www.instagram.com/monociclolab/" rel="noopener">Instagram</a></p>
+      <p><a href="mailto:info@monociclolab.com">info@monociclolab.com</a><br><a href="https://www.instagram.com/monociclolab/" rel="noopener">Instagram</a></p>
       <p><a href="#inquire" data-i18n="nav.inquire">Inquire</a><br><span>© <span id="year">2026</span> Monociclo Lab</span></p>
     </div>
     <div class="foot__word" aria-hidden="true">Monociclo Lab</div>
@@ -264,7 +280,7 @@
   <div class="cursor" aria-hidden="true"><span data-i18n="films.play">Play film</span></div>
 
   <script src="assets/lenis.min.js"></script>
-  <script src="media.js?v=9"></script>
-  <script src="main.js?v=9"></script>
+  <script src="media.js?v=10"></script>
+  <script src="main.js?v=10"></script>
 </body>
 </html>

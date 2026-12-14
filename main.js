@@ -50,7 +50,7 @@
     "reach.p": "Fotografiamos y filmamos bodas donde sucedan: en Estados Unidos, en México y en el extranjero. El viaje se planea y se cotiza junto con su colección.",
     "foot.world": "Todo el mundo",
     "foot.close": "Cuéntennos de su día",
-    "foot.email": "Escriban al estudio",
+    "wed.h": "Bodas seleccionadas",
     "proc.h": "Cómo reservar",
     "proc.1.h": "Escríbannos",
     "proc.1.p": "Cuéntennos su fecha y sus planes. Respondemos en un máximo de dos días hábiles.",
@@ -151,36 +151,36 @@
 
   // ---------- Media (listed in media.js) ----------
   const M = window.MEDIA || { images: {}, videos: {} };
-  const sized = src => src.includes("static.wixstatic.com");
-  const imgUrl = (base, w) => sized(base) ? `${base}/v1/fit/w_${w},h_${Math.round(w * 1.5)},q_85/photo.jpg` : base;
+  const byKey = M.images, bySrc = {};
+  Object.values(byKey).forEach(m => { bySrc[m.src] = m; });
+  // Pick the smallest stored copy that is at least w pixels wide
+  const imgUrl = (src, w) => {
+    const m = bySrc[src];
+    const s = m && (m.sizes || []).find(x => x >= w);
+    return s ? src.replace(/\.jpg$/, `-${s}.jpg`) : src;
+  };
   $$("img[data-img]").forEach(img => {
-    const m = M.images[img.dataset.img];
+    const m = byKey[img.dataset.img];
     img.addEventListener("load", () => img.classList.add("is-in"));
     if (!m) return;
     const lead = !!img.closest(".hero");
     if (lead) img.fetchPriority = "high"; else { img.loading = "lazy"; img.decoding = "async"; }
     img.alt = m.alt || "";
-    if (sized(m.src)) {
-      img.srcset = [700, 1100, 1700, 2400].map(w => `${imgUrl(m.src, w)} ${w}w`).join(", ");
-      img.sizes = (lead || img.closest(".shot--wide")) ? "100vw" : "(max-width: 820px) 80vw, 45vw";
+    if (m.w && m.sizes && m.sizes.length) {
+      img.srcset = [...m.sizes.map(s => `${imgUrl(m.src, s)} ${s}w`), `${m.src} ${m.w}w`].join(", ");
+      img.sizes = (lead || img.closest(".shot--wide")) ? "100vw" : img.closest(".strip") ? "(max-width: 820px) 80vw, 55vw" : "(max-width: 820px) 80vw, 45vw";
     }
-    img.src = imgUrl(m.src, 1700);
+    img.src = m.src;
+  });
+  $$("img[data-thumb]").forEach(img => {
+    const m = byKey[img.dataset.thumb];
+    if (m && !fine) { img.loading = "lazy"; img.alt = ""; img.src = imgUrl(m.src, 300); }
   });
   $$("img[data-poster]").forEach(img => {
     const v = M.videos[img.dataset.poster];
     img.addEventListener("load", () => img.classList.add("is-in"));
-    if (v && v.poster) { img.loading = "lazy"; img.src = imgUrl(v.poster, 1700); }
+    if (v && v.poster) { img.loading = "lazy"; img.src = v.poster; }
   });
-  $$("video[data-video]").forEach(v => {
-    const m = M.videos[v.dataset.video];
-    if (!m) return;
-    if (m.poster) v.poster = imgUrl(m.poster, 1700);
-    [m.src, m.fallback].filter(Boolean).forEach(src => {
-      const s = document.createElement("source"); s.src = src; s.type = "video/mp4"; v.append(s);
-    });
-    if (v.autoplay) { v.load(); if (still) { v.removeAttribute("autoplay"); v.pause(); } }
-  });
-
   if (!still) document.documentElement.classList.add("anim");
 
   // ---------- Curtain: hold until the film can play ----------
@@ -199,13 +199,18 @@
   const word = $(".hero__word");
   if (word && !still) {
     const text = word.textContent;
+    const wordEl = word;
     word.setAttribute("aria-label", text);
     word.textContent = "";
-    [...text].forEach((c, i) => {
-      if (c === " ") { word.append(" "); return; }
-      const o = document.createElement("span"); o.className = "ch"; o.setAttribute("aria-hidden", "true");
-      const s = document.createElement("span"); s.textContent = c; s.style.setProperty("--i", i);
-      o.append(s); word.append(o);
+    let i = 0;
+    text.split(" ").forEach((w, n, all) => {
+      const word = document.createElement("span"); word.className = "wd"; word.setAttribute("aria-hidden", "true");
+      [...w].forEach(c => {
+        const o = document.createElement("span"); o.className = "ch";
+        const s = document.createElement("span"); s.textContent = c; s.style.setProperty("--i", i++);
+        o.append(s); word.append(o);
+      });
+      wordEl.append(word, n < all.length - 1 ? " " : "");
     });
   }
 
@@ -352,6 +357,40 @@
   addEventListener("load", measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
+
+  // ---------- Hero film: a muted YouTube teaser fades in over the photograph (desktop only) ----------
+  const film = $(".hero__film");
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (film && film.dataset.yt && !still && fine && innerWidth > 820 && !saver) {
+    const start = Number(film.dataset.start) || 0;
+    window.onYouTubeIframeAPIReady = () => {
+      const holder = document.createElement("div");
+      film.append(holder);
+      const player = new YT.Player(holder, {
+        host: "https://www.youtube-nocookie.com",
+        videoId: film.dataset.yt,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, start },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); const f = e.target.getIframe(); f.tabIndex = -1; f.title = ""; },
+          onStateChange: e => {
+            if (e.data === 1) setTimeout(() => film.classList.add("is-on"), 1500);
+            if (e.data === 0) { e.target.seekTo(start); e.target.playVideo(); }
+          }
+        }
+      });
+      // Loop a little before the end so YouTube's end screen never shows
+      setInterval(() => {
+        if (!player.getDuration) return;
+        const d = player.getDuration(), t = player.getCurrentTime();
+        if (d && d - t < 1.5) player.seekTo(start);
+      }, 700);
+    };
+    addEventListener("load", () => {
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.append(s);
+    });
+  }
 
   // ---------- Films ----------
   const viewer = $(".viewer"), stage = $(".viewer__stage"), cursor = $(".cursor");
