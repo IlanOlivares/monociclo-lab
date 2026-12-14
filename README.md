@@ -23,7 +23,7 @@ Wedding photography and film site. Plain HTML, CSS and JavaScript with no build 
 1. **Replace the placeholders.** All photos and clips are free-license stock (Unsplash, Pexels, Mixkit) loaded from their servers. They are not Monociclo's work. Swap each `src` in `media.js` for your own files in `assets/photos/` and `assets/video/`. Export photos at 2400px on the long edge, JPG quality around 80.
 2. **Remove the `noindex` line** in the `<head>` of `index.html` once your own work is in, so search engines can list the site.
 3. **Inquiry form.** Create a form at formspree.io and paste its URL into `data-endpoint` on the `<form>`. Until then the form opens the visitor's email app.
-4. **Email.** Replace `hello@monociclolab.com` (form `data-email` and footer) with a real address.
+4. **Email.** Inquiries currently go to a temporary address (form `data-email` and the footer link). Replace it with the studio address when the domain is ready.
 5. **Films.** Set `data-embed` on each film card to a YouTube or Vimeo embed URL to play your own film in the viewer.
 6. **Studio copy.** Confirm the studio paragraphs are accurate.
 7. **Budget ranges and Instagram link.** Adjust in `index.html`.

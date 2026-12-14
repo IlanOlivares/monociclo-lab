@@ -51,6 +51,8 @@
     "reach.marquee": "Haciendas, desiertos, costas, ciudades, viñedos, montañas,",
     "reach.p": "Fotografiamos y filmamos bodas donde sucedan: en Estados Unidos, en México y en el extranjero. El viaje se planea y se cotiza junto con su colección.",
     "foot.world": "Todo el mundo",
+    "foot.close": "Cuéntennos de su día",
+    "foot.email": "Escriban al estudio",
     "proc.h": "Cómo reservar",
     "proc.1.h": "Escríbannos",
     "proc.1.p": "Cuéntennos su fecha y sus planes. Respondemos en un máximo de dos días hábiles.",

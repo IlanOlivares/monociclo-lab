@@ -331,6 +331,8 @@ html.anim body.is-ready .hero__tag { animation: fade 1.2s ease 1.4s forwards; }
 }
 
 .foot { padding: 3rem var(--gutter) 0; border-top: 1px solid var(--line); overflow: hidden; }
+.foot__close { display: block; max-width: var(--max); margin: clamp(2rem, 8vh, 6rem) auto clamp(4rem, 12vh, 8rem); font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(2.8rem, 9.5vw, 10rem); line-height: .95; letter-spacing: -.04em; text-align: center; background: none !important; transition: color .4s; }
+.foot__close:hover { color: var(--candle); }
 .foot__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-size: .95rem; color: var(--muted); max-width: var(--max); margin: 0 auto; }
 .foot a { text-decoration: none; }
 .foot__word { font-family: var(--serif); font-weight: 300; font-size: 15vw; line-height: .8; letter-spacing: -.045em; white-space: nowrap; margin: clamp(3rem, 8vw, 6rem) 0 -.12em -.04em; }
