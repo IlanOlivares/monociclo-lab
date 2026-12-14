@@ -135,6 +135,11 @@
       if (v != null) el.textContent = v;
     });
     $$("[data-words]").forEach(splitWords);
+    $$("[data-rise]").forEach(el => {
+      const o = document.createElement("span"), i = document.createElement("span");
+      o.className = "rise"; i.textContent = el.textContent; o.append(i);
+      el.textContent = ""; el.append(o);
+    });
     document.documentElement.lang = lang;
     document.title = meta[lang].title;
     metaDesc.content = meta[lang].desc;
@@ -174,6 +179,20 @@
     if (v.autoplay) { v.load(); if (still) { v.removeAttribute("autoplay"); v.pause(); } }
   });
 
+  if (!still) document.documentElement.classList.add("anim");
+
+  // ---------- Curtain: hold until the film can play ----------
+  const curtain = $(".curtain");
+  const ready = () => { document.body.classList.add("is-ready"); if (curtain) curtain.classList.add("is-up"); };
+  if (still || !curtain) ready();
+  else {
+    const hv = $(".hero__video"), t0 = performance.now();
+    let done = false;
+    const go = () => { if (done) return; done = true; setTimeout(ready, Math.max(0, 800 - (performance.now() - t0))); };
+    if (hv) { hv.addEventListener("canplay", go); hv.addEventListener("playing", go); if (hv.readyState >= 3) go(); }
+    setTimeout(go, 3500);
+  }
+
   // ---------- Wordmark: letters rise once, on load ----------
   const word = $(".hero__word");
   if (word && !still) {
@@ -200,7 +219,11 @@
 
   const hero = $(".hero");
   const themed = $$("[data-theme]");
-  const strip = $(".strip"), track = $(".strip__track");
+  const strip = $(".strip"), track = $(".strip__track"), view = $(".strip__view");
+  const swipe = window.matchMedia("(hover: none) and (pointer: coarse)");
+  const nav = $(".nav"), act = $("div.act--dark");
+  const outer = themed.filter(s => !s.closest(".act--dark"));
+  let lastY = scrollY;
   const marquees = $$(".marquee__track");
   const floats = $$("[data-float]");
   const drifts = $$("[data-drift]");
@@ -210,17 +233,23 @@
 
   measure = () => {
     vh = innerHeight; vw = innerWidth;
-    if (strip && track && !still) {
-      travel = Math.max(0, track.scrollWidth - vw);
+    if (strip && track) {
+      const pinned = !still && !swipe.matches;
+      travel = pinned ? Math.max(0, track.scrollWidth - vw) : 0;
       strip.style.setProperty("--travel", travel + "px");
+      if (!pinned) track.style.transform = "";
     }
     frame();
   };
 
+  // Light acts fade in and out; the dark act rises over the page as a hard edge,
+  // so the navigation only turns light once that edge reaches it.
   function setTheme() {
     const line = vh * 0.6;
-    let theme = "dark";
-    for (const s of themed) {
+    const a = act ? act.getBoundingClientRect().top : Infinity;
+    let theme = a <= line ? "light" : "dark";
+    if (a <= 56) theme = "dark";
+    else for (const s of outer) {
       const r = s.getBoundingClientRect();
       if (r.top <= line && r.bottom > line) { theme = s.dataset.theme; break; }
     }
@@ -239,8 +268,13 @@
 
   function frame() {
     setTheme();
-    if (still) return;
     const y = scrollY;
+    if (nav) {
+      if (y > 300 && y - lastY > 4) nav.classList.add("is-hidden");
+      else if (y - lastY < -4 || y <= 300) nav.classList.remove("is-hidden");
+      lastY = y;
+    }
+    if (still) return;
 
     if (hero) {
       const p = clamp(y / (hero.offsetHeight - vh));
@@ -267,9 +301,10 @@
       const p = (r.top + r.height / 2 - vh / 2) / vh;
       el.style.transform = `translate3d(${(p * parseFloat(el.dataset.drift) * 9).toFixed(2)}vw, 0, 0)`;
     }
-    if (strip && track) {
+    if (strip && track && !swipe.matches) {
       const r = strip.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - vh));
+      strip.style.setProperty("--sp", p.toFixed(4));
       track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`;
       for (const img of stripImgs) img.style.transform = `translate3d(${((p - .5) * 8).toFixed(2)}%, 0, 0)`;
     }
@@ -278,6 +313,35 @@
       const x = (y * 0.35) % unit;
       m.style.transform = `translate3d(${(m.dataset.dir === "-1" ? x - unit : -x).toFixed(1)}px, 0, 0)`;
     }
+  }
+
+  if (view) view.addEventListener("scroll", () => {
+    const max = view.scrollWidth - view.clientWidth;
+    if (max > 0) strip.style.setProperty("--sp", (view.scrollLeft / max).toFixed(4));
+  }, { passive: true });
+
+  // Entrances: each photograph wipes in once, each chapter title rises once
+  if (!still && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-seen"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    $$(".shot, [data-rise]").forEach(el => io.observe(el));
+  } else $$(".shot, [data-rise]").forEach(el => el.classList.add("is-seen"));
+
+  // What we make: a photograph follows the cursor
+  const peek = $(".peek");
+  if (peek && fine && !still) {
+    const pimg = $("img", peek);
+    $$("[data-peek]").forEach(li => {
+      const m = M.images[li.dataset.peek];
+      if (!m) return;
+      li.addEventListener("mouseenter", () => { pimg.src = imgUrl(m.src, 700); peek.classList.add("is-on"); });
+      li.addEventListener("mouseleave", () => peek.classList.remove("is-on"));
+      li.addEventListener("mousemove", e => {
+        peek.style.setProperty("--x", Math.min(e.clientX + 32, vw - peek.offsetWidth - 16) + "px");
+        peek.style.setProperty("--y", e.clientY + "px");
+      }, { passive: true });
+    });
   }
 
   let ticking = false;

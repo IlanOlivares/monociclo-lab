@@ -13,9 +13,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="is-dark">
+  <div class="curtain" aria-hidden="true"><span>Monociclo Lab</span></div>
+  <noscript><style>.curtain{display:none}</style></noscript>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="nav">
@@ -61,7 +63,7 @@
       </div>
 
       <article class="chapter chapter--morning">
-        <h3 class="chapter__title" data-drift="-1" data-i18n="ch.morning">Morning</h3>
+        <h3 class="chapter__title" data-drift="-1" data-rise data-i18n="ch.morning">Morning</h3>
         <figure class="shot shot--a" data-float="0.5"><img data-img="prep1" alt=""></figure>
         <figure class="shot shot--b" data-float="-0.6"><img data-img="prep2" alt=""></figure>
         <figure class="shot shot--c" data-float="1.1"><img data-img="prep3" alt=""></figure>
@@ -69,7 +71,7 @@
       </article>
 
       <article class="chapter chapter--ceremony">
-        <h3 class="chapter__title" data-drift="1" data-i18n="ch.ceremony">Ceremony</h3>
+        <h3 class="chapter__title" data-drift="1" data-rise data-i18n="ch.ceremony">Ceremony</h3>
         <figure class="shot shot--wide"><img data-img="ceremony1" alt=""></figure>
         <figure class="shot shot--d" data-float="0.9"><img data-img="ceremony2" alt=""></figure>
         <p class="chapter__text" data-i18n="ch.ceremony.p">Photographers and filmmakers work from one plan, so nobody blocks the aisle and nothing is asked of you twice.</p>
@@ -79,9 +81,9 @@
 
     <section class="strip" data-theme="light" aria-labelledby="golden-h">
       <div class="strip__stick">
-        <div class="strip__track">
+        <div class="strip__view"><div class="strip__track">
           <div class="strip__lead">
-            <h3 class="chapter__title" id="golden-h" data-i18n="ch.golden">Golden hour</h3>
+            <h3 class="chapter__title" id="golden-h" data-rise data-i18n="ch.golden">Golden hour</h3>
             <p data-i18n="ch.golden.p">Twenty minutes, just the two of you, while the light does the work.</p>
           </div>
           <figure class="shot strip__p"><img data-img="golden1" alt=""></figure>
@@ -90,15 +92,16 @@
           <figure class="shot strip__l"><img data-img="golden4" alt=""></figure>
           <figure class="shot strip__p"><img data-img="golden5" alt=""></figure>
           <figure class="shot strip__l strip__low"><img data-img="golden6" alt=""></figure>
-        </div>
+        </div></div>
+        <div class="strip__bar" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
     <section class="studio" id="studio" data-theme="light" aria-labelledby="studio-h">
+      <h2 class="studio__h" id="studio-h" data-i18n="studio.h">One studio, one point of view</h2>
       <div class="studio__top">
-        <figure class="shot studio__img"><img data-img="crew1" alt=""></figure>
+        <figure class="shot studio__img" data-float="-0.5"><img data-img="crew1" alt=""></figure>
         <div class="studio__text">
-          <h2 id="studio-h" data-i18n="studio.h">One studio, one point of view</h2>
           <p data-i18n="studio.p1">Monociclo Lab is built on one idea: a wedding should be photographed and filmed by people who plan it together. Every wedding we take is directed as a single production, with photographers and filmmakers working from the same timeline.</p>
           <p data-i18n="studio.p2">The crew is sized to your day, from an intimate ceremony to a full weekend of events. The editing is done in house, so the person who chose the frame is close to the person who finishes it.</p>
         </div>
@@ -107,18 +110,19 @@
       <div class="offer">
         <h3 class="offer__h" data-i18n="exp.h">What we make</h3>
         <ul class="offer__rows">
-          <li><span class="offer__name" data-i18n="exp.photo.h">Photography</span><span class="offer__p" data-i18n="exp.photo.p">Full-day coverage, from getting ready to the last dance, delivered in a private online gallery with every file ready to print.</span></li>
-          <li><span class="offer__name" data-i18n="exp.film.h">Film</span><span class="offer__p" data-i18n="exp.film.p">A short highlight film to share, and a longer feature with your ceremony and toasts in full.</span></li>
-          <li><span class="offer__name" data-i18n="exp.both.h">Photography and film</span><span class="offer__p" data-i18n="exp.both.p">Both, from one team that plans the day together. It's how most of our couples book us.</span></li>
+          <li data-peek="golden1"><span class="offer__name" data-i18n="exp.photo.h">Photography</span><span class="offer__p" data-i18n="exp.photo.p">Full-day coverage, from getting ready to the last dance, delivered in a private online gallery with every file ready to print.</span></li>
+          <li data-peek="night1"><span class="offer__name" data-i18n="exp.film.h">Film</span><span class="offer__p" data-i18n="exp.film.p">A short highlight film to share, and a longer feature with your ceremony and toasts in full.</span></li>
+          <li data-peek="ceremony1"><span class="offer__name" data-i18n="exp.both.h">Photography and film</span><span class="offer__p" data-i18n="exp.both.p">Both, from one team that plans the day together. It's how most of our couples book us.</span></li>
         </ul>
         <p class="offer__note" data-i18n="exp.note">We send full collections and pricing when you inquire.</p>
       </div>
     </section>
 
     <!-- ACT III: dark. Night, films, and the inquiry. -->
+    <div class="act--dark">
     <section class="night" data-theme="dark">
       <article class="chapter chapter--night">
-        <h3 class="chapter__title" data-drift="-1" data-i18n="ch.night">Night</h3>
+        <h3 class="chapter__title" data-drift="-1" data-rise data-i18n="ch.night">Night</h3>
         <figure class="shot shot--f" data-float="0.6"><img data-img="night1" alt=""></figure>
         <figure class="shot shot--g" data-float="-0.7"><img data-img="night2" alt=""></figure>
         <p class="chapter__text" data-i18n="ch.night.p">The toasts, the first dance, the floor filling up. We stay until the last song.</p>
@@ -134,11 +138,11 @@
         <h2 id="films-h" data-i18n="films.h">Films</h2>
         <p data-i18n="films.p">Each film is cut from the whole day, with the vows, the toasts and the sound of the room kept intact.</p>
       </div>
-      <div class="films__grid">
-        <button class="film film--main" type="button" data-film="film1" data-embed="">
+      <button class="film film--main" type="button" data-film="film1" data-embed="">
           <span class="film__media shot"><img data-poster="film1" alt=""><video data-video="film1" muted loop playsinline preload="none"></video></span>
           <span class="film__cap"><span data-i18n="films.1">Feature film</span><span class="film__play" data-i18n="films.play">Play film</span></span>
         </button>
+      <div class="films__grid">
         <button class="film" type="button" data-film="film2" data-embed="">
           <span class="film__media shot"><img data-poster="film2" alt=""><video data-video="film2" muted loop playsinline preload="none"></video></span>
           <span class="film__cap"><span data-i18n="films.2">Highlight film</span><span class="film__play" data-i18n="films.play">Play film</span></span>
@@ -233,9 +237,10 @@
         </div>
       </form>
     </section>
+    </div>
   </main>
 
-  <footer class="foot" data-theme="dark">
+  <footer class="foot act--dark" data-theme="dark">
     <div class="foot__cols">
       <p><span>El Paso</span><br><span>Ciudad Juárez</span><br><span data-i18n="foot.world">Worldwide</span></p>
       <p><a href="mailto:hello@monociclolab.com">hello@monociclolab.com</a><br><a href="https://instagram.com/" rel="noopener">Instagram</a></p>
@@ -248,10 +253,11 @@
     <button class="viewer__close" type="button" data-i18n="viewer.close">Close</button>
     <div class="viewer__stage"></div>
   </dialog>
+  <figure class="peek" aria-hidden="true"><img alt=""></figure>
   <div class="cursor" aria-hidden="true"><span data-i18n="films.play">Play film</span></div>
 
   <script src="assets/lenis.min.js"></script>
-  <script src="media.js?v=4"></script>
-  <script src="main.js?v=4"></script>
+  <script src="media.js?v=5"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>
