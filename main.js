@@ -43,9 +43,7 @@
     "films.h": "Películas",
     "films.p": "Cada película se edita a partir del día completo, conservando los votos, los brindis y el sonido del lugar.",
     "films.play": "Ver película",
-    "films.1": "Película completa",
-    "films.2": "Película corta",
-    "films.3": "Ceremonia y brindis, completos",
+    "films.kind": "Avance de boda",
     "viewer.close": "Cerrar",
     "reach.h": "Dondequiera que se casen",
     "reach.marquee": "Haciendas, desiertos, costas, ciudades, viñedos, montañas,",
@@ -153,16 +151,18 @@
 
   // ---------- Media (listed in media.js) ----------
   const M = window.MEDIA || { images: {}, videos: {} };
-  const imgUrl = (base, w) => base.includes("images.unsplash.com") ? `${base}?auto=format&fit=crop&w=${w}&q=72` : base;
+  const sized = src => src.includes("static.wixstatic.com");
+  const imgUrl = (base, w) => sized(base) ? `${base}/v1/fit/w_${w},h_${Math.round(w * 1.5)},q_85/photo.jpg` : base;
   $$("img[data-img]").forEach(img => {
     const m = M.images[img.dataset.img];
     img.addEventListener("load", () => img.classList.add("is-in"));
     if (!m) return;
-    img.loading = "lazy"; img.decoding = "async";
+    const lead = !!img.closest(".hero");
+    if (lead) img.fetchPriority = "high"; else { img.loading = "lazy"; img.decoding = "async"; }
     img.alt = m.alt || "";
-    if (m.src.includes("images.unsplash.com")) {
+    if (sized(m.src)) {
       img.srcset = [700, 1100, 1700, 2400].map(w => `${imgUrl(m.src, w)} ${w}w`).join(", ");
-      img.sizes = img.closest(".shot--wide") ? "100vw" : "(max-width: 820px) 80vw, 45vw";
+      img.sizes = (lead || img.closest(".shot--wide")) ? "100vw" : "(max-width: 820px) 80vw, 45vw";
     }
     img.src = imgUrl(m.src, 1700);
   });
@@ -191,7 +191,7 @@
     const hv = $(".hero__video"), t0 = performance.now();
     let done = false;
     const go = () => { if (done) return; done = true; setTimeout(ready, Math.max(0, 800 - (performance.now() - t0))); };
-    if (hv) { hv.addEventListener("canplay", go); hv.addEventListener("playing", go); if (hv.readyState >= 3) go(); }
+    if (hv) { hv.addEventListener("load", go); hv.addEventListener("error", go); if (hv.complete && hv.naturalWidth) go(); }
     setTimeout(go, 3500);
   }
 
