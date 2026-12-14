@@ -195,14 +195,6 @@ html.anim body.is-ready .hero__tag { animation: fade 1.2s ease 1.4s forwards; }
 .strip__p { height: 68vh; aspect-ratio: 4/5; }
 .strip__l { height: 52vh; aspect-ratio: 3/2; }
 .strip__low { margin-top: 14vh; }
-@media (hover: none) and (pointer: coarse) {
-  .strip { height: auto; }
-  .strip__stick { position: static; height: auto; display: block; overflow: visible; }
-  .strip__view { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 1rem 0; }
-  .strip__view::-webkit-scrollbar { display: none; }
-  .strip .shot { scroll-snap-align: center; }
-  .strip__bar { position: relative; bottom: auto; left: auto; right: auto; margin: 1.5rem var(--gutter) 0; }
-}
 @media (max-width: 820px) { .strip__p { height: 56vh; } .strip__l { height: 34vh; } .strip__lead { width: 84vw; } }
 
 .studio { max-width: var(--max); margin: 0 auto; padding: clamp(6rem, 18vh, 13rem) var(--gutter) clamp(6rem, 16vh, 11rem); }

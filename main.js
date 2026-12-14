@@ -220,7 +220,7 @@
   const hero = $(".hero");
   const themed = $$("[data-theme]");
   const strip = $(".strip"), track = $(".strip__track"), view = $(".strip__view");
-  const swipe = window.matchMedia("(hover: none) and (pointer: coarse)");
+  const swipe = { matches: false }; // Golden hour is pinned and scroll-driven on every device
   const nav = $(".nav"), act = $("div.act--dark");
   const outer = themed.filter(s => !s.closest(".act--dark"));
   let lastY = scrollY;
