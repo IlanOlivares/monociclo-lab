@@ -224,6 +224,7 @@ html.anim body.is-ready .hero__tag { animation: fade 1.2s ease 1.4s forwards; }
 .offer__name { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.03em; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .offer__rows li:hover .offer__name { transform: translateX(.35em); font-style: italic; }
 .offer__p { color: var(--muted); max-width: var(--measure); }
+.offer__name { position: relative; z-index: 31; }
 .offer__note { margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: 1.25rem; }
 @media (max-width: 820px) { .studio__top, .offer__rows li { grid-template-columns: 1fr; } .studio__top { margin-top: -1.5rem; gap: 2rem; } .studio__img, .studio__text { grid-column: 1; grid-row: auto; } .studio__img { width: 78%; margin-left: auto; } }
 
@@ -242,7 +243,7 @@ html.anim body.is-ready .hero__tag { animation: fade 1.2s ease 1.4s forwards; }
 .films__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 4rem); }
 .films__head p { max-width: 26rem; color: var(--muted); }
 .films__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem) clamp(12px, 2vw, 32px); }
-.film { all: unset; display: block; cursor: pointer; }
+.film { all: unset; display: block; width: 100%; box-sizing: border-box; cursor: pointer; }
 .film:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .film--main { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .film--main .film__cap { padding: 0 var(--gutter); max-width: var(--max); margin-left: auto; margin-right: auto; }
