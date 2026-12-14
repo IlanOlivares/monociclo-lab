@@ -100,7 +100,8 @@ h2 { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.02
 @keyframes drift { from { scale: 1; } to { scale: 1.07; } }
 .hero__film { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.8s ease; }
 .hero__film.is-on { opacity: 1; }
-.hero__film iframe { position: absolute; left: 50%; top: 50%; width: max(118vw, 210vh); height: max(66.4vw, 118vh); transform: translate(-50%, -50%); border: 0; }
+/* Sized so the picture area of the film (--ar, e.g. 2.35 for a letterboxed teaser) always covers the screen */
+.hero__film iframe { --w: calc(max(100vw, 100vh * var(--ar, 1.78)) * 1.06); position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * .5625); transform: translate(-50%, -50%); border: 0; }
 .hero__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,18,23,.7), rgba(22,18,23,0) 55%), linear-gradient(to bottom, rgba(22,18,23,.6), rgba(22,18,23,0) 26%); opacity: calc(1 - var(--p) * 1.6); }
 .hero__base {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 4vh, 3rem);

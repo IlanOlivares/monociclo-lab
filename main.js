@@ -363,15 +363,17 @@
   const saver = navigator.connection && navigator.connection.saveData;
   if (film && film.dataset.yt && !still && fine && innerWidth > 820 && !saver) {
     const start = Number(film.dataset.start) || 0;
+    if (film.dataset.aspect) film.style.setProperty("--ar", film.dataset.aspect);
     window.onYouTubeIframeAPIReady = () => {
       const holder = document.createElement("div");
       film.append(holder);
       const player = new YT.Player(holder, {
         host: "https://www.youtube-nocookie.com",
         videoId: film.dataset.yt,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, start },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, start },
         events: {
           onReady: e => { e.target.mute(); e.target.playVideo(); const f = e.target.getIframe(); f.tabIndex = -1; f.title = ""; },
+          onApiChange: e => { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} },
           onStateChange: e => {
             if (e.data === 1) setTimeout(() => film.classList.add("is-on"), 1500);
             if (e.data === 0) { e.target.seekTo(start); e.target.playVideo(); }
