@@ -5,28 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monociclo Lab | Wedding Photography & Film, El Paso and Ciudad Juárez</title>
   <meta name="description" content="Monociclo Lab is a wedding photography and film studio based in El Paso, Texas, and Ciudad Juárez, Chihuahua. Available for travel.">
+  <!-- Placeholder imagery is in use. Remove this line once your own work is in, so search engines can list the site. -->
+  <meta name="robots" content="noindex">
   <meta property="og:title" content="Monociclo Lab">
-  <meta property="og:description" content="Wedding photography and film. El Paso, Ciudad Juárez, and wherever you're getting married.">
-  <!-- Replace with a real share image (1200×630) once photos are in: -->
-  <!-- <meta property="og:image" content="https://monociclolab.com/assets/share.jpg"> -->
+  <meta property="og:description" content="Wedding photography and film. El Paso, Ciudad Juárez, and wherever you marry.">
+  <meta name="theme-color" content="#161217">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-  <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-dark">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="nav" id="top">
-    <a class="nav__mark" href="#top" aria-label="Monociclo Lab, home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><line x1="20" y1="20" x2="20" y2="2"/></svg>
-      <span>Monociclo Lab</span>
-    </a>
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Monociclo Lab, home">Monociclo Lab</a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#day" data-i18n="nav.work">Photographs</a>
       <a href="#films" data-i18n="nav.films">Films</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#studio" data-i18n="nav.studio">Studio</a>
       <a href="#inquire" class="nav__cta" data-i18n="nav.inquire">Inquire</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -36,101 +33,128 @@
   </header>
 
   <main id="main">
-    <!-- HERO: the wheel. Replace the placeholder inside .wheel__media with a short muted loop:
-         <video autoplay muted loop playsinline poster="assets/hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video> -->
-    <section class="hero">
-      <div class="wheel" aria-hidden="true">
-        <svg class="wheel__ring" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="98"/>
-          <line x1="100" y1="2" x2="100" y2="12"/>
-        </svg>
-        <div class="wheel__media">
-          <video autoplay muted loop playsinline preload="auto" poster="assets/video/hero.jpg"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+
+    <!-- ACT I: dark. The film opens full screen, then narrows to a frame as you scroll. -->
+    <section class="hero" id="top" data-theme="dark">
+      <div class="hero__stick">
+        <div class="hero__frame">
+          <video class="hero__video" data-video="hero" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+        <p class="hero__side hero__side--l" aria-hidden="true" data-i18n="hero.left">Photographs</p>
+        <p class="hero__side hero__side--r" aria-hidden="true" data-i18n="hero.right">Films</p>
+        <div class="hero__base">
+          <h1 class="hero__word">Monociclo Lab</h1>
+          <p class="hero__tag" data-i18n="hero.tag">Wedding photography and film. El Paso, Ciudad Juárez, and wherever you marry.</p>
         </div>
       </div>
-      <h1 class="hero__word">Monociclo<span class="hero__lab"> Lab</span></h1>
-      <div class="hero__foot">
-        <p data-i18n="hero.tagline">Wedding photography and film for El Paso, Ciudad Juárez, and wherever you're getting married.</p>
-        <a class="btn" href="#inquire" data-i18n="hero.cta">Check your date</a>
+    </section>
+
+    <section class="manifesto" data-theme="dark">
+      <p class="manifesto__text" data-i18n="manifesto" data-words>We photograph and film a wedding as one production. One crew, one point of view, from the first button to the last song.</p>
+    </section>
+
+    <!-- ACT II: light. The day in photographs. Images are listed in media.js. -->
+    <section class="day" id="day" data-theme="light">
+      <div class="day__intro">
+        <h2 data-i18n="day.h">The day, as it happens</h2>
+        <p data-i18n="day.p">We don't stage a wedding. We follow it, from a quiet morning to the last song, and keep what was true about it.</p>
+      </div>
+
+      <article class="chapter chapter--morning">
+        <h3 class="chapter__title" data-drift="-1" data-i18n="ch.morning">Morning</h3>
+        <figure class="shot shot--a" data-float="0.5"><img data-img="prep1" alt=""></figure>
+        <figure class="shot shot--b" data-float="-0.6"><img data-img="prep2" alt=""></figure>
+        <figure class="shot shot--c" data-float="1.1"><img data-img="prep3" alt=""></figure>
+        <p class="chapter__text" data-i18n="ch.morning.p">The letters, the dress on its hanger, the people who came early. The small hours hold more of the day than anyone expects.</p>
+      </article>
+
+      <article class="chapter chapter--ceremony">
+        <h3 class="chapter__title" data-drift="1" data-i18n="ch.ceremony">Ceremony</h3>
+        <figure class="shot shot--wide"><img data-img="ceremony1" alt=""></figure>
+        <figure class="shot shot--d" data-float="0.9"><img data-img="ceremony2" alt=""></figure>
+        <p class="chapter__text" data-i18n="ch.ceremony.p">Photographers and filmmakers work from one plan, so nobody blocks the aisle and nothing is asked of you twice.</p>
+        <figure class="shot shot--e" data-float="-0.5"><img data-img="ceremony3" alt=""></figure>
+      </article>
+    </section>
+
+    <section class="strip" data-theme="light" aria-labelledby="golden-h">
+      <div class="strip__stick">
+        <div class="strip__track">
+          <div class="strip__lead">
+            <h3 class="chapter__title" id="golden-h" data-i18n="ch.golden">Golden hour</h3>
+            <p data-i18n="ch.golden.p">Twenty minutes, just the two of you, while the light over the Franklin Mountains does the work.</p>
+          </div>
+          <figure class="shot strip__p"><img data-img="golden1" alt=""></figure>
+          <figure class="shot strip__l"><img data-img="golden2" alt=""></figure>
+          <figure class="shot strip__p strip__low"><img data-img="golden3" alt=""></figure>
+          <figure class="shot strip__l"><img data-img="golden4" alt=""></figure>
+          <figure class="shot strip__p"><img data-img="golden5" alt=""></figure>
+          <figure class="shot strip__l strip__low"><img data-img="golden6" alt=""></figure>
+        </div>
       </div>
     </section>
 
-    <section class="intro">
-      <p class="lede" data-i18n="intro">A wedding photography and film studio working on both sides of the border. One team directs your photographs and your film, so they tell the same story.</p>
-    </section>
+    <section class="studio" id="studio" data-theme="light" aria-labelledby="studio-h">
+      <div class="studio__top">
+        <figure class="shot studio__img"><img data-img="crew1" alt=""></figure>
+        <div class="studio__text">
+          <h2 id="studio-h" data-i18n="studio.h">One studio, one point of view</h2>
+          <p data-i18n="studio.p1">Monociclo Lab began in El Paso with one idea: a wedding should be photographed and filmed by people who plan it together. Every wedding we take is directed as a single production, with photographers and filmmakers working from the same timeline.</p>
+          <p data-i18n="studio.p2">The crew is sized to your day, from an intimate ceremony to a full weekend of events. The editing is done in house, so the person who chose the frame is close to the person who finishes it.</p>
+          <p class="studio__founders" data-i18n="studio.founders">Founded in El Paso by Ilan and Aldo, who direct every wedding.</p>
+        </div>
+      </div>
 
-    <!-- WORK: swap each .ph for <img src="..." alt="..." loading="lazy">. Keep the figcaption. -->
-    <section class="work" id="work" aria-labelledby="work-h">
-      <h2 id="work-h" data-i18n="work.h">Recent weddings</h2>
-      <div class="gallery">
-        <figure class="g g--tall"><div class="ph ph--b"><span class="ph__note">Portrait 4:5</span></div><figcaption>Couple names, venue</figcaption></figure>
-        <figure class="g g--wide"><div class="ph ph--c"><span class="ph__note">Landscape 3:2</span></div><figcaption>Couple names, venue</figcaption></figure>
-        <figure class="g g--wide2"><div class="ph ph--a"><span class="ph__note">Landscape 3:2</span></div><figcaption>Couple names, venue</figcaption></figure>
-        <figure class="g g--tall2"><div class="ph ph--e"><span class="ph__note">Portrait 4:5</span></div><figcaption>Couple names, venue</figcaption></figure>
-        <figure class="g g--pano"><div class="ph ph--c"><span class="ph__note">Panorama 21:9</span></div><figcaption>Couple names, venue</figcaption></figure>
+      <div class="offer">
+        <h3 class="offer__h" data-i18n="exp.h">What we make</h3>
+        <ul class="offer__rows">
+          <li><span class="offer__name" data-i18n="exp.photo.h">Photography</span><span class="offer__p" data-i18n="exp.photo.p">Full-day coverage, from getting ready to the last dance, delivered in a private online gallery with every file ready to print.</span></li>
+          <li><span class="offer__name" data-i18n="exp.film.h">Film</span><span class="offer__p" data-i18n="exp.film.p">A short highlight film to share, and a longer feature with your ceremony and toasts in full.</span></li>
+          <li><span class="offer__name" data-i18n="exp.both.h">Photography and film</span><span class="offer__p" data-i18n="exp.both.p">Both, from one team that plans the day together. It's how most of our couples book us.</span></li>
+        </ul>
+        <p class="offer__note" data-i18n="exp.note">We send full collections and pricing when you inquire.</p>
       </div>
     </section>
 
-    <!-- FILMS: set data-embed to a YouTube or Vimeo embed URL, e.g.
-         https://www.youtube-nocookie.com/embed/VIDEO_ID  or  https://player.vimeo.com/video/VIDEO_ID -->
-    <section class="films" id="films" aria-labelledby="films-h">
+    <!-- ACT III: dark. Night, films, and the inquiry. -->
+    <section class="night" data-theme="dark">
+      <article class="chapter chapter--night">
+        <h3 class="chapter__title" data-drift="-1" data-i18n="ch.night">Night</h3>
+        <figure class="shot shot--f" data-float="0.6"><img data-img="night1" alt=""></figure>
+        <figure class="shot shot--g" data-float="-0.7"><img data-img="night2" alt=""></figure>
+        <p class="chapter__text" data-i18n="ch.night.p">The toasts, the first dance, the tías on the dance floor. We stay until the last song.</p>
+        <figure class="shot shot--h" data-float="1"><img data-img="night3" alt=""></figure>
+      </article>
+    </section>
+
+    <!-- FILMS: each card plays its clip in a viewer. To use your own film, set data-embed to a
+         YouTube (https://www.youtube-nocookie.com/embed/ID) or Vimeo (https://player.vimeo.com/video/ID) URL. -->
+    <section class="films" id="films" data-theme="dark" aria-labelledby="films-h">
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span data-i18n="films.marquee">Films that sound like the day</span><span data-i18n="films.marquee">Films that sound like the day</span><span data-i18n="films.marquee">Films that sound like the day</span><span data-i18n="films.marquee">Films that sound like the day</span></div></div>
       <div class="films__head">
         <h2 id="films-h" data-i18n="films.h">Films</h2>
         <p data-i18n="films.p">Each film is cut from the whole day, with the vows, the toasts and the sound of the room kept intact.</p>
       </div>
-      <div class="film film--main" data-embed="">
-        <div class="ph ph--f"><span class="ph__note">Feature film 16:9</span></div>
-        <button class="film__play" type="button"><span data-i18n="films.play">Play film</span></button>
-        <p class="film__cap">Couple names, venue</p>
-      </div>
-      <div class="films__row">
-        <div class="film" data-embed="">
-          <div class="ph ph--e"><span class="ph__note">Highlight 16:9</span></div>
-          <button class="film__play" type="button"><span data-i18n="films.play">Play film</span></button>
-          <p class="film__cap">Couple names, venue</p>
-        </div>
-        <div class="film" data-embed="">
-          <div class="ph ph--b"><span class="ph__note">Highlight 16:9</span></div>
-          <button class="film__play" type="button"><span data-i18n="films.play">Play film</span></button>
-          <p class="film__cap">Couple names, venue</p>
-        </div>
+      <div class="films__grid">
+        <button class="film film--main" type="button" data-film="film1" data-embed="">
+          <span class="film__media shot"><img data-poster="film1" alt=""><video data-video="film1" muted loop playsinline preload="none"></video></span>
+          <span class="film__cap"><span data-i18n="films.1">Feature film</span><span class="film__play" data-i18n="films.play">Play film</span></span>
+        </button>
+        <button class="film" type="button" data-film="film2" data-embed="">
+          <span class="film__media shot"><img data-poster="film2" alt=""><video data-video="film2" muted loop playsinline preload="none"></video></span>
+          <span class="film__cap"><span data-i18n="films.2">Highlight film</span><span class="film__play" data-i18n="films.play">Play film</span></span>
+        </button>
+        <button class="film" type="button" data-film="film3" data-embed="">
+          <span class="film__media shot"><img data-poster="film3" alt=""><video data-video="film3" muted loop playsinline preload="none"></video></span>
+          <span class="film__cap"><span data-i18n="films.3">Ceremony and toasts, in full</span><span class="film__play" data-i18n="films.play">Play film</span></span>
+        </button>
       </div>
     </section>
 
-    <section class="experience" id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h" data-i18n="exp.h">What we make</h2>
-      <div class="offer">
-        <article>
-          <h3 data-i18n="exp.photo.h">Photography</h3>
-          <p data-i18n="exp.photo.p">Full-day coverage, from getting ready to the last dance, delivered in a private online gallery with every file ready to print.</p>
-        </article>
-        <article>
-          <h3 data-i18n="exp.film.h">Film</h3>
-          <p data-i18n="exp.film.p">A short highlight film to share, and a longer feature with your ceremony and toasts in full.</p>
-        </article>
-        <article>
-          <h3 data-i18n="exp.both.h">Photography and film</h3>
-          <p data-i18n="exp.both.p">Both, from one team that plans the day together. It's how most of our couples book us.</p>
-        </article>
-      </div>
-      <p class="offer__note" data-i18n="exp.note">We send full collections and pricing when you inquire.</p>
-
-      <div class="process">
-        <h3 data-i18n="proc.h">How booking works</h3>
-        <ol>
-          <li><strong data-i18n="proc.1.h">Inquire</strong><span data-i18n="proc.1.p">Tell us your date and plans. We reply within two business days.</span></li>
-          <li><strong data-i18n="proc.2.h">Talk</strong><span data-i18n="proc.2.p">A call to hear about your day and answer your questions.</span></li>
-          <li><strong data-i18n="proc.3.h">Reserve</strong><span data-i18n="proc.3.p">A signed agreement and retainer hold your date.</span></li>
-          <li><strong data-i18n="proc.4.h">Plan</strong><span data-i18n="proc.4.p">We build the timeline with you and your planner a few weeks out.</span></li>
-          <li><strong data-i18n="proc.5.h">Receive</strong><span data-i18n="proc.5.p">Your photographs and film, ready to keep and share.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="region" aria-labelledby="region-h">
+    <section class="region" data-theme="dark" aria-labelledby="region-h">
       <div class="region__map" aria-hidden="true">
         <svg viewBox="0 0 400 260">
-          <path class="river" d="M0 150 C 60 140, 90 175, 150 160 S 250 115, 300 135 S 370 170, 400 150"/>
+          <path class="river" pathLength="1" d="M0 150 C 60 140, 90 175, 150 160 S 250 115, 300 135 S 370 170, 400 150"/>
           <line class="bridge" x1="180" y1="118" x2="205" y2="188"/>
           <circle class="dot" cx="180" cy="118" r="4"/>
           <circle class="dot" cx="205" cy="188" r="4"/>
@@ -144,28 +168,20 @@
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-h">
-      <div class="studio">
-        <div class="studio__text">
-          <h2 id="about-h" data-i18n="about.h">The studio</h2>
-          <p data-i18n="about.p1">Monociclo Lab began in El Paso with one idea: a wedding should be photographed and filmed by people who plan it together. Every wedding we take is directed as a single production, with photographers and filmmakers working from the same timeline and the same point of view.</p>
-          <p data-i18n="about.p2">The crew is sized to your day, from an intimate ceremony to a weekend of events for three hundred guests. The editing is done in house, so the person who chose the frame is close to the person who finishes it.</p>
-          <p class="studio__founders" data-i18n="about.founders">Founded by Ilan Olivares and Aldo [Last name], who direct every wedding.</p>
-        </div>
-        <figure class="studio__img">
-          <div class="ph ph--e"><span class="ph__note">Behind the scenes 4:5</span></div>
-        </figure>
-      </div>
-      <!-- Add real words from real couples only. -->
-      <blockquote class="quote">
-        <p data-i18n="quote">[A sentence or two from a couple you've worked with.]</p>
-        <footer data-i18n="quote.by">[Couple names, venue]</footer>
-      </blockquote>
+    <section class="process" data-theme="dark" aria-labelledby="proc-h">
+      <h2 id="proc-h" data-i18n="proc.h">How booking works</h2>
+      <ol>
+        <li><strong data-i18n="proc.1.h">Inquire</strong><span data-i18n="proc.1.p">Tell us your date and plans. We reply within two business days.</span></li>
+        <li><strong data-i18n="proc.2.h">Talk</strong><span data-i18n="proc.2.p">A call to hear about your day and answer your questions.</span></li>
+        <li><strong data-i18n="proc.3.h">Reserve</strong><span data-i18n="proc.3.p">A signed agreement and retainer hold your date.</span></li>
+        <li><strong data-i18n="proc.4.h">Plan</strong><span data-i18n="proc.4.p">We build the timeline with you and your planner a few weeks out.</span></li>
+        <li><strong data-i18n="proc.5.h">Receive</strong><span data-i18n="proc.5.p">Your photographs and film, ready to keep and share.</span></li>
+      </ol>
     </section>
 
     <!-- INQUIRE: set data-endpoint to your Formspree (or similar) URL, e.g. https://formspree.io/f/abcdwxyz
          With no endpoint, the form opens the visitor's email app addressed to data-email instead. -->
-    <section class="inquire" id="inquire" aria-labelledby="inq-h">
+    <section class="inquire" id="inquire" data-theme="dark" aria-labelledby="inq-h">
       <div class="inquire__head">
         <h2 id="inq-h" data-i18n="inq.h">Check your date</h2>
         <p data-i18n="inq.p">Tell us a little about your wedding. We reply within two business days with availability and collections.</p>
@@ -219,27 +235,35 @@
         </div>
         <div class="field field--full">
           <label for="f-msg" data-i18n="f.msg">Anything else we should know</label>
-          <textarea id="f-msg" name="message" rows="5"></textarea>
+          <textarea id="f-msg" name="message" rows="4"></textarea>
         </div>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="language" value="en">
         <div class="form__end">
-          <button class="btn btn--solid" type="submit" data-i18n="f.send">Send inquiry</button>
+          <button class="btn" type="submit" data-i18n="f.send">Send inquiry</button>
           <p class="form__status" role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot__word">Monociclo Lab</div>
+  <footer class="foot" data-theme="dark">
     <div class="foot__cols">
-      <p><span data-i18n="foot.based">El Paso, Texas</span><br><span>Ciudad Juárez, Chihuahua</span></p>
+      <p><span>El Paso, Texas</span><br><span>Ciudad Juárez, Chihuahua</span></p>
       <p><a href="mailto:hello@monociclolab.com">hello@monociclolab.com</a><br><a href="https://instagram.com/" rel="noopener">Instagram</a></p>
-      <p><a href="#inquire" data-i18n="nav.inquire">Inquire</a><br><span>© <span id="year">2026</span></span></p>
+      <p><a href="#inquire" data-i18n="nav.inquire">Inquire</a><br><span>© <span id="year">2026</span> Monociclo Lab</span></p>
     </div>
+    <div class="foot__word" aria-hidden="true">Monociclo Lab</div>
   </footer>
 
+  <dialog class="viewer" aria-label="Film">
+    <button class="viewer__close" type="button" data-i18n="viewer.close">Close</button>
+    <div class="viewer__stage"></div>
+  </dialog>
+  <div class="cursor" aria-hidden="true"><span data-i18n="films.play">Play film</span></div>
+
+  <script src="assets/lenis.min.js"></script>
+  <script src="media.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
