@@ -305,7 +305,6 @@
     } else if (m) {
       const v = document.createElement("video");
       v.src = m.full || m.src; v.controls = true; v.autoplay = true; v.playsInline = true;
-      if (m.poster) v.poster = imgUrl(m.poster, 1700);
       stage.append(v);
     } else return;
     viewer.showModal();
