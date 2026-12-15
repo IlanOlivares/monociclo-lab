@@ -8,6 +8,7 @@ Wedding photography and film site. Plain HTML, CSS and JavaScript with no build 
 - `styles.css`: the design (colors and type at the top)
 - `media.js`: the list of every photograph and clip on the site
 - `wedding.html`, `wedding.js`, `weddings.js`: the gallery page for each wedding and its list of photos (`assets/weddings/`)
+- `404.html`: the not-found page. Its links start with `/monociclo-lab/`; change them to `/` when the site moves to its own domain
 - `main.js`: Spanish copy, language toggle, scroll motion, film viewer, inquiry form
 - `assets/fonts/`: Fraunces and Instrument Sans, self-hosted (SIL Open Font License)
 - `assets/lenis.min.js`: smooth scrolling (MIT License)
